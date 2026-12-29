@@ -1,0 +1,201 @@
+/* =============================================================================
+   TALES OF LENS — UTILITY PAGES  (404 + privacy)
+   Page stylesheet for 404.html and privacy.html. Namespaced .nf-* / .pp-*.
+   Builds on tokens.css + layout.css — reuse system classes first.
+   ========================================================================== */
+
+/* =============================================================================
+   404 — editorial full-height split
+   ========================================================================== */
+.nf {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+
+/* Image column */
+.nf__media {
+  position: relative;
+  overflow: hidden;
+  background: var(--teal-night);
+}
+.nf__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 32%;
+  /* refined fine-art black & white, warmed slightly toward the house palette */
+  filter: grayscale(1) contrast(1.04) brightness(0.96);
+}
+.nf__media::after {
+  /* quiet tonal veil so the frame reads as composed, not a raw crop */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    200deg,
+    rgba(8, 40, 38, 0.18) 0%,
+    rgba(8, 40, 38, 0) 42%,
+    rgba(8, 40, 38, 0.28) 100%
+  );
+  pointer-events: none;
+}
+
+/* Text column */
+.nf__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: clamp(2.5rem, 7vw, 6rem) clamp(1.5rem, 6vw, 5.5rem);
+  /* clear the fixed header on the stacked / full-bleed states */
+  padding-top: calc(var(--header-h) + clamp(2rem, 5vw, 4rem));
+}
+.nf__num {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(5rem, 16vw, 11rem);
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  color: var(--teal);
+}
+.nf__panel .h2 {
+  max-width: 14ch;
+}
+.nf__panel p {
+  max-width: 34ch;
+}
+.nf__panel .cta-row {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 880px) {
+  .nf {
+    grid-template-columns: 1fr;
+  }
+  .nf__media {
+    min-height: 42vh;
+    order: 2;
+  }
+  .nf__panel {
+    order: 1;
+    min-height: 58vh;
+    justify-content: center;
+    padding-bottom: clamp(2.5rem, 7vw, 4rem);
+  }
+}
+
+/* =============================================================================
+   PRIVACY — editorial typographic document
+   ========================================================================== */
+.pp {
+  padding-top: calc(var(--header-h) + clamp(3rem, 7vw, 6rem));
+  padding-bottom: var(--section-y);
+}
+.pp__head {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.pp__head .eyebrow {
+  margin-bottom: 1.25rem;
+}
+.pp__head .h1 {
+  margin-bottom: 1.5rem;
+}
+.pp__intro {
+  color: var(--ink-500);
+  max-width: 52ch;
+}
+.pp__updated {
+  margin-top: 1.75rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-300);
+}
+
+/* Standout template notice — hairline framed, no heavy card */
+.pp__notice {
+  margin: clamp(2rem, 4vw, 3rem) 0 clamp(2.5rem, 5vw, 3.5rem);
+  padding: 1.5rem 1.75rem;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--line);
+  background: var(--ivory-deep);
+  color: var(--ink-800);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 60ch;
+}
+.pp__notice strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Document body */
+.pp__body {
+  max-width: 60ch;
+}
+.pp__section {
+  padding-block: clamp(2rem, 4vw, 2.75rem);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0 clamp(1rem, 3vw, 2rem);
+  align-items: baseline;
+}
+.pp__section:first-child {
+  border-top: 0;
+}
+.pp__section .index-num {
+  padding-top: 0.55em;
+}
+.pp__section .h3 {
+  margin-bottom: 0.9rem;
+}
+.pp__section p {
+  color: var(--ink-500);
+  margin-bottom: 1rem;
+}
+.pp__section p:last-child {
+  margin-bottom: 0;
+}
+.pp__section a {
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--line-strong);
+  transition: text-decoration-color 0.3s;
+}
+.pp__section a:hover {
+  text-decoration-color: var(--teal);
+}
+.pp__contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+.pp__contact-list li {
+  color: var(--ink-500);
+}
+.pp__contact-list strong {
+  color: var(--ink-800);
+  font-weight: 500;
+  margin-right: 0.4rem;
+}
+
+@media (max-width: 620px) {
+  .pp__section {
+    grid-template-columns: 1fr;
+    gap: 0.75rem 0;
+  }
+  .pp__section .index-num {
+    padding-top: 0;
+  }
+}

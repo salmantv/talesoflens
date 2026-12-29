@@ -1,0 +1,427 @@
+/* =============================================================================
+   TALES OF LENS — CONTACT / ENQUIRY PAGE
+   Page-specific styling only. Built on top of tokens.css + layout.css.
+   All classes namespaced .enq-* so nothing leaks into shared atoms.
+   ========================================================================== */
+
+/* Clear the fixed header on the first section */
+.enq-intro {
+  padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem));
+}
+
+/* =============================================================================
+   1. INTRO
+   ========================================================================== */
+.enq-intro__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: center;
+}
+.enq-intro__title {
+  margin-top: 1.4rem;
+}
+.enq-intro__meta {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 34rem;
+}
+.enq-intro__meta li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+  color: var(--ink-500);
+}
+.enq-intro__meta .index-num {
+  flex: none;
+}
+.enq-intro__media {
+  width: 100%;
+}
+
+@media (max-width: 860px) {
+  .enq-intro__grid {
+    grid-template-columns: 1fr;
+  }
+  .enq-intro__media {
+    max-width: 24rem;
+    margin-top: 0.5rem;
+  }
+}
+
+/* =============================================================================
+   2. ENQUIRY FORM
+   ========================================================================== */
+.enq-form {
+  margin-top: 0.5rem;
+}
+
+/* Honeypot — visually and from AT hidden, still submittable by bots */
+.enq-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.enq-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 clamp(2.5rem, 5vw, 3.75rem);
+}
+.enq-legend {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  width: 100%;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  color: var(--ink);
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--line);
+  letter-spacing: -0.01em;
+}
+.enq-legend .index-num {
+  transform: translateY(-0.2em);
+  color: var(--gold);
+}
+
+.enq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 3vw, 2.25rem) clamp(1.75rem, 4vw, 3rem);
+}
+.enq-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+.enq-field--full {
+  grid-column: 1 / -1;
+}
+
+.enq-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-800);
+}
+.enq-hint {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+  color: var(--ink-300);
+  font-size: 0.78rem;
+}
+.enq-req {
+  color: var(--gold);
+  margin-left: 0.15em;
+}
+
+/* Minimal underline inputs on ivory */
+.enq-input,
+.enq-select,
+.enq-textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  padding: 0.65rem 0 0.6rem;
+  border-radius: 0;
+  transition: border-color 0.4s var(--ease-std);
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 44px;
+}
+.enq-textarea {
+  border: 1px solid var(--line-strong);
+  padding: 0.85rem 1rem;
+  resize: vertical;
+  min-height: 7.5rem;
+  line-height: 1.6;
+}
+.enq-input::placeholder,
+.enq-textarea::placeholder {
+  color: var(--ink-300);
+}
+.enq-input:hover,
+.enq-select:hover,
+.enq-textarea:hover {
+  border-color: var(--ink-300);
+}
+.enq-input:focus,
+.enq-select:focus,
+.enq-textarea:focus {
+  outline: none;
+  border-color: var(--teal);
+}
+.enq-input:focus-visible,
+.enq-select:focus-visible,
+.enq-textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+/* Native date field tidy-up */
+.enq-input[type="date"] {
+  color: var(--ink);
+  min-height: 44px;
+}
+.enq-input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+/* Select with custom caret */
+.enq-selectwrap {
+  position: relative;
+}
+.enq-select {
+  padding-right: 2rem;
+  cursor: pointer;
+}
+.enq-caret {
+  position: absolute;
+  right: 0.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-300);
+  pointer-events: none;
+}
+
+/* Error states */
+.enq-input[aria-invalid="true"],
+.enq-textarea[aria-invalid="true"] {
+  border-color: #b4472f;
+}
+.enq-check--consent[data-invalid="true"] .enq-check__box {
+  border-color: #b4472f;
+}
+.enq-error {
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+  color: #b4472f;
+  margin-top: 0.1rem;
+}
+
+/* =============================================================================
+   Checkbox groups & custom checkboxes
+   ========================================================================== */
+.enq-checkgroup {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.75rem;
+  margin-top: 0.3rem;
+}
+.enq-check {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--ink-800);
+  line-height: 1.5;
+  min-height: 44px;
+  align-content: center;
+}
+.enq-check--inline {
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+}
+.enq-check--consent {
+  margin-top: 0.4rem;
+  font-size: 0.92rem;
+  color: var(--ink-500);
+  max-width: 38rem;
+}
+.enq-check--consent a {
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.enq-check input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.enq-check__box {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.15rem;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  transition: border-color 0.3s, background 0.3s;
+}
+.enq-check__box::after {
+  content: "";
+  width: 0.62rem;
+  height: 0.34rem;
+  border-left: 1.5px solid var(--ivory);
+  border-bottom: 1.5px solid var(--ivory);
+  transform: rotate(-45deg) scale(0);
+  transition: transform 0.25s var(--ease-out);
+  margin-top: -0.08rem;
+}
+.enq-check input:checked + .enq-check__box {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+.enq-check input:checked + .enq-check__box::after {
+  transform: rotate(-45deg) scale(1);
+}
+.enq-check input:focus-visible + .enq-check__box {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* =============================================================================
+   Submit + status
+   ========================================================================== */
+.enq-submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 0.5rem;
+}
+.enq-send {
+  min-height: 48px;
+}
+.enq-send[aria-disabled="true"] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+.enq-note {
+  font-size: 0.82rem;
+  color: var(--ink-300);
+  max-width: 24rem;
+  margin: 0;
+}
+
+.enq-status {
+  margin-top: 1.75rem;
+  padding: 1.1rem 1.35rem;
+  border-left: 2px solid var(--teal);
+  background: rgba(22, 81, 79, 0.06);
+  font-size: 0.95rem;
+  color: var(--ink-800);
+}
+.enq-status strong {
+  display: block;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+.enq-status a {
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.enq-status--error {
+  border-left-color: var(--gold);
+  background: rgba(176, 138, 82, 0.08);
+}
+
+/* =============================================================================
+   3. DIRECT CONTACT  (dark cinematic)
+   ========================================================================== */
+.enq-direct__grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+.enq-direct__head h2 {
+  margin-top: 1.1rem;
+}
+.enq-direct__head p {
+  margin-top: 1.25rem;
+  max-width: 24rem;
+}
+.enq-direct__list {
+  display: flex;
+  flex-direction: column;
+}
+.enq-direct__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.5rem;
+  padding: clamp(1.1rem, 2.5vw, 1.6rem) 0;
+  border-top: 1px solid var(--line-light);
+}
+.enq-direct__item:last-child {
+  border-bottom: 1px solid var(--line-light);
+}
+.enq-direct__k {
+  flex: none;
+  width: 7rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+.enq-direct__v {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.5rem, 3vw, 2.35rem);
+  line-height: 1.1;
+  color: var(--ivory);
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  transition: color 0.3s;
+}
+.enq-direct__v--static {
+  color: rgba(246, 241, 232, 0.72);
+}
+.enq-direct__arrow {
+  font-size: 0.6em;
+  color: var(--gold-soft);
+  transition: transform 0.45s var(--ease-out);
+}
+a.enq-direct__v:hover {
+  color: var(--gold-soft);
+}
+a.enq-direct__v:hover .enq-direct__arrow {
+  transform: translateX(6px);
+}
+
+@media (max-width: 860px) {
+  .enq-direct__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =============================================================================
+   RESPONSIVE — collapse the form to a single column
+   ========================================================================== */
+@media (max-width: 620px) {
+  .enq-grid {
+    grid-template-columns: 1fr;
+  }
+  .enq-checkgroup {
+    grid-template-columns: 1fr;
+  }
+  .enq-direct__k {
+    width: 100%;
+  }
+}

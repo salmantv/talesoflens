@@ -1,0 +1,233 @@
+/* =============================================================================
+   TALES OF LENS — PORTFOLIO PAGE
+   Namespaced .pf-* classes. Built on top of tokens.css + layout.css.
+   Page header · filter tabs · art-directed editorial gallery · closing CTA.
+   ========================================================================== */
+
+/* ---------- 1 · PAGE HEADER ---------------------------------------------- */
+/* Header is position:fixed (height var(--header-h)); clear it with top padding. */
+.pf-head {
+  padding-top: calc(var(--header-h) + clamp(2.5rem, 7vw, 6rem));
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+.pf-head__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  max-width: 54rem;
+}
+.pf-head .display {
+  margin-top: 0.2rem;
+}
+.pf-head__lead {
+  max-width: 42rem;
+  margin-top: 0.4rem;
+}
+
+/* ---------- 2 · FILTER TABS ---------------------------------------------- */
+.pf-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.35rem, 1.5vw, 1.25rem);
+  align-items: center;
+  padding-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  border-bottom: 1px solid var(--line);
+}
+.pf-tab {
+  position: relative;
+  padding: 0.6rem 0.2rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-300);
+  transition: color 0.4s var(--ease-std);
+  margin-right: clamp(0.5rem, 2vw, 1.5rem);
+}
+.pf-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out);
+}
+.pf-tab:hover {
+  color: var(--ink-800);
+}
+.pf-tab.is-active {
+  color: var(--ink);
+}
+.pf-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+/* ---------- 3 · EDITORIAL GALLERY ---------------------------------------- */
+/* Deterministic poster grid: fixed columns + fixed auto-row unit, items span
+   2 (default) or 3 (.is-tall) rows. Dense flow keeps it tidy while filtering —
+   no JS masonry, no cumulative layout shift. Images cover each cell. */
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: clamp(118px, 13.5vw, 196px);
+  grid-auto-flow: row dense;
+  gap: clamp(0.65rem, 1.4vw, 1.1rem);
+}
+
+.pf-item {
+  position: relative;
+  display: block;
+  padding: 0;
+  grid-row: span 2;
+  background: var(--ivory-deep);
+  overflow: hidden;
+  border-radius: var(--radius);
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+  transition-delay: var(--pf-delay, 0ms);
+}
+.pf-item.is-tall {
+  grid-row: span 3;
+}
+
+.pf-item__fig {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--ivory-deep);
+}
+.pf-item__fig img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+/* Vary crops a little for editorial rhythm */
+.pf-item:nth-child(4n + 1) .pf-item__fig img {
+  object-position: center 38%;
+}
+.pf-item:nth-child(3n) .pf-item__fig img {
+  object-position: center 42%;
+}
+
+/* Soft scrim + caption revealed on hover/focus */
+.pf-item__cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 2.75rem 1rem 0.9rem;
+  color: var(--ivory);
+  background: linear-gradient(
+    to top,
+    rgba(8, 40, 38, 0.72),
+    rgba(8, 40, 38, 0) 100%
+  );
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  pointer-events: none;
+}
+.pf-item__cat {
+  font-family: var(--font-body);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+.pf-item__arrow {
+  font-size: 1rem;
+  line-height: 1;
+  transform: translateX(-4px);
+  transition: transform 0.5s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pf-item:hover .pf-item__cap {
+    opacity: 1;
+    transform: none;
+  }
+  .pf-item:hover .pf-item__arrow {
+    transform: none;
+  }
+}
+.pf-item:focus-visible .pf-item__cap {
+  opacity: 1;
+  transform: none;
+}
+
+/* Filtering state: fade + scale out, then JS sets [hidden] (display:none) so the
+   grid reflows cleanly. Showing reverses it on the next frame. */
+.pf-item.is-hidden {
+  opacity: 0;
+  transform: scale(0.96);
+  transition-delay: 0ms; /* fade out immediately; only fade-in is staggered */
+}
+.pf-item[hidden] {
+  display: none;
+}
+
+.pf-empty {
+  text-align: center;
+  color: var(--ink-300);
+  font-size: 0.95rem;
+  padding-block: clamp(2rem, 6vw, 4rem);
+}
+
+/* ---------- Responsive gallery ------------------------------------------- */
+@media (max-width: 1100px) {
+  .pf-grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: clamp(120px, 15vw, 180px);
+  }
+}
+@media (max-width: 720px) {
+  .pf-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: clamp(118px, 22vw, 170px);
+  }
+}
+@media (max-width: 400px) {
+  .pf-grid {
+    grid-auto-rows: 112px;
+    gap: 0.55rem;
+  }
+}
+
+/* ---------- 4 · CLOSING CTA ---------------------------------------------- */
+.pf-cta__inner {
+  max-width: 44rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.pf-cta .cta-row {
+  align-items: center;
+  margin-top: 0.9rem;
+}
+
+/* ---------- Reduced motion ----------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .pf-item,
+  .pf-item.is-hidden,
+  .pf-item__cap,
+  .pf-item__arrow {
+    transition: none;
+  }
+}

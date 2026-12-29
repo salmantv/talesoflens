@@ -1,0 +1,342 @@
+/* =============================================================================
+   TALES OF LENS — ABOUT PAGE
+   Page-specific styles, namespaced .about-*. Builds on tokens.css + layout.css.
+   Editorial split layouts · founder block · philosophy values · FAQ accordion.
+   ========================================================================== */
+
+/* First section clears the fixed header */
+.about-intro {
+  padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem));
+}
+
+/* ---------------------------------------------------------------------------
+   1. INTRO — asymmetric copy + tall editorial portrait
+   ------------------------------------------------------------------------ */
+.about-intro__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: center;
+}
+.about-intro__title {
+  margin-top: 1.4rem;
+}
+.about-intro__copy .lead strong {
+  color: var(--ink-800);
+  font-weight: 500;
+}
+.about-intro__media {
+  width: 100%;
+  max-width: 34rem;
+  justify-self: end;
+}
+
+@media (max-width: 860px) {
+  .about-intro__grid {
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 8vw, 3rem);
+  }
+  .about-intro__media {
+    max-width: none;
+    justify-self: stretch;
+    order: -1;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   2. ORIGIN / JOURNEY — image left, copy right
+   ------------------------------------------------------------------------ */
+.about-origin__grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: center;
+}
+.about-origin__media {
+  width: 100%;
+  max-width: 32rem;
+}
+.about-origin__body {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  max-width: 38rem;
+}
+.about-origin__body strong {
+  color: var(--ink-800);
+  font-weight: 500;
+}
+
+.about-origin__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+  border-top: 1px solid var(--line);
+}
+.about-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.about-stat__num {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  line-height: 1;
+  color: var(--teal);
+  font-variant-numeric: tabular-nums;
+}
+.about-stat__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-300);
+}
+
+@media (max-width: 860px) {
+  .about-origin__grid {
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 8vw, 3rem);
+  }
+  .about-origin__media {
+    max-width: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   3. FOUNDER — portrait + pulled serif quote + signature caption
+   ------------------------------------------------------------------------ */
+.about-founder__grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: center;
+}
+.about-founder__media {
+  width: 100%;
+  max-width: 30rem;
+}
+.about-founder__quote {
+  margin-top: 1.4rem;
+  position: relative;
+  padding-left: clamp(1.25rem, 3vw, 2rem);
+}
+.about-founder__quote::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35em;
+  bottom: 0.35em;
+  width: 2px;
+  background: var(--gold);
+  opacity: 0.8;
+}
+.about-founder__quote p {
+  color: var(--ink-800);
+}
+.about-founder__note {
+  margin-top: 1.75rem;
+  max-width: 36rem;
+}
+.about-founder__cap {
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 860px) {
+  .about-founder__grid {
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 8vw, 3rem);
+  }
+  .about-founder__media {
+    max-width: 24rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   4. PHILOSOPHY & APPROACH — dark cinematic, values on hairlines
+   ------------------------------------------------------------------------ */
+.about-philosophy__head {
+  max-width: 48rem;
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+.about-philosophy__lead {
+  margin-top: 1.1rem;
+}
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+.about-value {
+  padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 2.5vw, 2.25rem);
+  border-top: 1px solid var(--line-light);
+  border-left: 1px solid var(--line-light);
+}
+.about-value:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.about-value__idx {
+  color: var(--gold-soft);
+  display: block;
+  margin-bottom: 1rem;
+}
+.about-value__title {
+  color: var(--ivory);
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  margin-bottom: 0.75rem;
+}
+.about-value p {
+  color: rgba(246, 241, 232, 0.7);
+  max-width: 22rem;
+}
+
+@media (max-width: 760px) {
+  .about-values {
+    grid-template-columns: 1fr;
+  }
+  .about-value {
+    border-left: 0;
+    padding-inline: 0;
+  }
+  .about-value p {
+    max-width: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   5. QUIET IMAGE MOMENT — full-width B&W detail
+   ------------------------------------------------------------------------ */
+.about-moment__fig {
+  width: 100%;
+}
+.about-moment__img {
+  filter: grayscale(1) contrast(1.02);
+  object-position: center 30%;
+}
+.about-moment__capwrap {
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+.about-moment__cap {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  line-height: 1.4;
+  color: var(--ink-500);
+  max-width: 44rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------------------
+   6. FAQ — accessible <details> accordion, CSS-animated, reduced-motion safe
+   ------------------------------------------------------------------------ */
+.about-faq__list {
+  border-top: 1px solid var(--line);
+}
+.faq-item {
+  border-bottom: 1px solid var(--line);
+}
+.faq-item > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem) 0;
+  min-height: 44px;
+}
+.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item__q {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  line-height: 1.2;
+  color: var(--ink);
+  transition: color 0.3s var(--ease-std);
+}
+.faq-item:hover .faq-item__q,
+.faq-item[open] .faq-item__q {
+  color: var(--teal);
+}
+
+/* +/- indicator, CSS only */
+.faq-item__icon {
+  position: relative;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.faq-item__icon::before,
+.faq-item__icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.25rem;
+  height: 1.5px;
+  background: var(--gold);
+  transform: translate(-50%, -50%);
+  transition: transform 0.4s var(--ease-out), opacity 0.3s var(--ease-std);
+}
+.faq-item__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.faq-item[open] .faq-item__icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+  opacity: 0;
+}
+
+/* Answer: animated open via grid-rows (reduced-motion handled below) */
+.faq-item__a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ease-out);
+}
+.faq-item[open] .faq-item__a {
+  grid-template-rows: 1fr;
+}
+.faq-item__a > p {
+  overflow: hidden;
+  min-height: 0;
+  max-width: 40rem;
+  padding-bottom: 0.1rem;
+}
+.faq-item[open] .faq-item__a > p {
+  padding-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item__a,
+  .faq-item__icon::before,
+  .faq-item__icon::after,
+  .faq-item__q {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   7. CTA — centred editorial close
+   ------------------------------------------------------------------------ */
+.about-cta__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+.about-cta__title {
+  margin-top: 1.25rem;
+  font-size: clamp(2.75rem, 8vw, 6rem);
+}
+.about-cta__lead {
+  margin-top: 1.5rem;
+}

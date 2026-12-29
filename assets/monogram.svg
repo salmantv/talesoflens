@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Tales of Lens monogram">
+  <circle cx="60" cy="60" r="57" fill="none" stroke="#16514f" stroke-width="1.5"/>
+  <circle cx="60" cy="60" r="44" fill="none" stroke="#b08a52" stroke-width="0.75" opacity="0.65"/>
+  <text x="60" y="74" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="46" font-weight="500" letter-spacing="1" fill="#16514f">T<tspan font-style="italic" fill="#b08a52">L</tspan></text>
+</svg>

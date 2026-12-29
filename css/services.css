@@ -1,0 +1,358 @@
+/* =============================================================================
+   TALES OF LENS — SERVICES PAGE
+   Page-specific styles, namespaced .svc-*. Builds on tokens.css + layout.css.
+   Solid header (no .has-hero) — first section clears the fixed header height.
+   ========================================================================== */
+
+/* -----------------------------------------------------------------------------
+   1. INTRO
+   -------------------------------------------------------------------------- */
+.svc-intro {
+  padding-top: calc(var(--header-h) + clamp(2.5rem, 7vw, 6rem));
+}
+.svc-intro__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+.svc-intro__copy {
+  max-width: 40rem;
+}
+.svc-intro__title {
+  margin-top: 1.25rem;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  line-height: 0.98;
+}
+.svc-intro__media {
+  width: 100%;
+}
+@media (max-width: 860px) {
+  .svc-intro__grid {
+    grid-template-columns: 1fr;
+  }
+  .svc-intro__media {
+    max-width: 30rem;
+    order: -1;
+    margin-inline: auto;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   2. SERVICES — alternating editorial feature blocks
+   -------------------------------------------------------------------------- */
+.svc-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  padding-block: clamp(3rem, 7vw, 6rem);
+  border-top: 1px solid var(--line);
+}
+.svc-feature:first-of-type {
+  border-top: 0;
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+}
+.svc-feature--reverse .svc-feature__media {
+  order: 2;
+}
+.svc-feature__media {
+  width: 100%;
+}
+.svc-feature__body {
+  max-width: 34rem;
+}
+.svc-feature__body .index-num {
+  display: block;
+  margin-bottom: 1.1rem;
+  color: var(--gold);
+  letter-spacing: 0.16em;
+}
+.svc-feature__body .h3 {
+  margin-bottom: 1rem;
+}
+.svc-feature__body > p {
+  margin-bottom: 1.4rem;
+}
+.svc-feature__includes {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: var(--ink-500);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.svc-feature__includes span {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-300);
+  margin-bottom: 0.45rem;
+}
+.svc-feature__body .ulink {
+  margin-top: 1.5rem;
+  color: var(--teal);
+}
+@media (max-width: 760px) {
+  .svc-feature {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  .svc-feature--reverse .svc-feature__media {
+    order: 0;
+  }
+  .svc-feature__media {
+    max-width: 28rem;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   3. COLLECTIONS — elegant list, not a pricing grid
+   -------------------------------------------------------------------------- */
+.svc-collections__list {
+  counter-reset: none;
+  margin-top: clamp(1rem, 3vw, 2rem);
+}
+.svc-collection {
+  display: grid;
+  grid-template-columns: 4rem 1fr 1.1fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: baseline;
+  padding-block: clamp(2rem, 4vw, 2.75rem);
+  border-top: 1px solid var(--line-light);
+}
+.svc-collection:last-child {
+  border-bottom: 1px solid var(--line-light);
+}
+.svc-collection__num {
+  color: var(--gold-soft);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+}
+.svc-collection__name {
+  color: var(--ivory);
+  margin-bottom: 0.6rem;
+}
+.svc-collection__essence {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  line-height: 1.3;
+  color: var(--teal-mist);
+}
+.svc-collection__desc {
+  color: rgba(246, 241, 232, 0.7);
+  max-width: 34rem;
+}
+@media (max-width: 820px) {
+  .svc-collection {
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1rem 1.5rem;
+  }
+  .svc-collection__desc {
+    grid-column: 2 / -1;
+  }
+}
+@media (max-width: 480px) {
+  .svc-collection {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .svc-collection__num {
+    margin-bottom: 0.25rem;
+  }
+  .svc-collection__desc {
+    grid-column: 1 / -1;
+  }
+}
+
+.svc-collections__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.svc-collections__note {
+  max-width: 34rem;
+  color: var(--ivory);
+}
+
+/* -----------------------------------------------------------------------------
+   4. ADD-ONS — refined hairline list
+   -------------------------------------------------------------------------- */
+.svc-addons__grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+.svc-addons__head {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
+}
+.svc-addons__head .h2 {
+  margin-block: 1rem 1.25rem;
+}
+.svc-addons__list {
+  border-top: 1px solid var(--line);
+}
+.svc-addon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: clamp(1.1rem, 2.4vw, 1.5rem);
+  border-bottom: 1px solid var(--line);
+}
+.svc-addon__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.svc-addon__note {
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-300);
+  text-align: right;
+}
+@media (max-width: 760px) {
+  .svc-addons__grid {
+    grid-template-columns: 1fr;
+  }
+  .svc-addons__head {
+    position: static;
+  }
+}
+@media (max-width: 420px) {
+  .svc-addon {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .svc-addon__note {
+    text-align: left;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   5. FAQ
+   -------------------------------------------------------------------------- */
+.svc-faq__grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+.svc-faq__head {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
+}
+.svc-faq__head .h2 {
+  margin-block: 1rem 1.25rem;
+}
+.svc-faq__list {
+  border-top: 1px solid var(--line-strong);
+}
+.svc-qa {
+  border-bottom: 1px solid var(--line);
+}
+.svc-qa summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: clamp(1.1rem, 2.4vw, 1.5rem);
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+.svc-qa summary::-webkit-details-marker {
+  display: none;
+}
+.svc-qa summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.svc-qa__sign {
+  position: relative;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+.svc-qa__sign::before,
+.svc-qa__sign::after {
+  content: "";
+  position: absolute;
+  background: var(--gold);
+  transition: transform 0.35s var(--ease-out), opacity 0.3s;
+}
+.svc-qa__sign::before {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  transform: translateY(-50%);
+}
+.svc-qa__sign::after {
+  left: 50%;
+  top: 0;
+  width: 1.5px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+.svc-qa[open] .svc-qa__sign::after {
+  transform: translateX(-50%) scaleY(0);
+  opacity: 0;
+}
+.svc-qa > p {
+  padding-bottom: clamp(1.1rem, 2.4vw, 1.6rem);
+  max-width: 40rem;
+  color: var(--ink-500);
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc-qa__sign::before,
+  .svc-qa__sign::after {
+    transition: none;
+  }
+}
+@media (max-width: 760px) {
+  .svc-faq__grid {
+    grid-template-columns: 1fr;
+  }
+  .svc-faq__head {
+    position: static;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   CTA band
+   -------------------------------------------------------------------------- */
+.svc-cta__inner {
+  max-width: 50rem;
+  margin-inline: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.svc-cta__title {
+  margin-top: 1.25rem;
+  color: var(--ivory);
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  line-height: 1;
+}
+.svc-cta__lead {
+  margin-top: 1.5rem;
+  margin-inline: auto;
+  text-align: center;
+}

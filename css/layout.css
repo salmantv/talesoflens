@@ -153,16 +153,18 @@ body.has-hero .site-header {
 .site-header--center .nav-toggle {
   display: block;
 }
-/* Solid white top bar — logo left, hamburger right — on every page */
-.site-header--center,
-.site-header--center.is-solid,
-body.has-hero .site-header--center,
-body.has-hero .site-header--center.is-solid {
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
-  color: var(--ink);
+/* Transparent over the hero; solid white only once scrolled (.is-solid) */
+.site-header--center {
+  background: transparent;
+  border-bottom: 1px solid transparent;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+}
+.site-header--center.is-solid,
+body.has-hero .site-header--center.is-solid {
+  background: var(--paper);
+  border-bottom-color: var(--line);
+  color: var(--ink);
 }
 /* Always pinned — never hide on scroll-down */
 .site-header--center.is-hidden,
@@ -175,8 +177,19 @@ body.has-hero .site-header--center.is-hidden {
   align-items: center;
 }
 .header-logo img {
-  height: clamp(4rem, 5.5vw, 6rem);
+  height: clamp(3.2rem, 4.3vw, 4.2rem);
   width: auto;
+  display: block;
+}
+/* Logo colour swaps with the header: light over the hero, dark on white.
+   Selectors include `img.` so they outrank `.header-logo img { display:block }`. */
+.header-logo img.header-logo__dark {
+  display: none;
+}
+.site-header--center.is-solid .header-logo img.header-logo__light {
+  display: none;
+}
+.site-header--center.is-solid .header-logo img.header-logo__dark {
   display: block;
 }
 .header-brand {
@@ -207,7 +220,7 @@ body.has-hero .site-header--center.is-hidden {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: var(--teal-night);
+  background: #000;
   color: var(--ivory);
   display: flex;
   flex-direction: column;
@@ -227,6 +240,18 @@ body.has-hero .site-header--center.is-hidden {
   align-items: center;
   justify-content: space-between;
 }
+/* Menu wordmark: full caps, uniform "of", a little bigger */
+.mobile-menu__top .wordmark {
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.mobile-menu__top .wordmark .of {
+  font-style: normal;
+  font-weight: inherit;
+  font-size: inherit;
+  opacity: 1;
+}
 .mobile-menu__close {
   width: 2.75rem;
   height: 2.75rem;
@@ -237,13 +262,20 @@ body.has-hero .site-header--center.is-hidden {
 .mobile-menu__links {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 12px;
+}
+.mobile-menu__top .wordmark {
+  font-family: "Montserrat", var(--font-body);
+  font-weight: 400;
+  font-size: 1.1rem;
+  text-transform: uppercase;
 }
 .mobile-menu__links a {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 12vw, 4rem);
-  font-weight: 300;
-  line-height: 1.14;
+  font-family: "Montserrat", var(--font-body);
+  font-size: clamp(1.5rem, 6vw, 2.1rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1.2;
   color: var(--ivory);
   opacity: 0;
   transform: translateY(24px);
@@ -263,7 +295,10 @@ body.has-hero .site-header--center.is-hidden {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem;
-  font-size: 0.78rem;
+  font-family: "Montserrat", var(--font-body);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
   color: rgba(246, 241, 232, 0.72);
 }
@@ -382,7 +417,7 @@ body.menu-open {
   position: fixed;
   inset: 0;
   z-index: 400;
-  background: var(--ivory);
+  background: var(--paper);
   display: grid;
   place-items: center;
   transition: opacity 0.8s var(--ease-std), visibility 0s linear 0.8s;
@@ -400,7 +435,7 @@ body.menu-open {
 }
 .intro__mark .wordmark {
   font-size: clamp(2.25rem, 6vw, 3.5rem);
-  color: var(--teal);
+  color: var(--ink);
 }
 .intro__mark .intro__tag {
   margin-top: 0.75rem;
@@ -502,10 +537,16 @@ body.menu-open {
   visibility: visible;
   transition: opacity 0.45s var(--ease-std);
 }
+/* Minimal lightbox: no counter, caption or prev/next arrows */
+.lightbox__counter,
+.lightbox__foot,
+.lightbox__nav {
+  display: none;
+}
 .lightbox__bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding: clamp(1rem, 3vw, 1.75rem) var(--gutter);
   color: rgba(246, 241, 232, 0.8);
   font-size: 0.78rem;

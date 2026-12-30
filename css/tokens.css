@@ -6,7 +6,7 @@
 
 :root {
   /* ---- Type families ---- */
-  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-display: "Playfair Display", "Times New Roman", serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* ---- Palette: warm ivory ground, ink text, teal house colour, gold accent ---- */
@@ -40,7 +40,7 @@
   --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
 
   /* ---- Rhythm ---- */
-  --header-h: clamp(5.5rem, 7vw, 7.5rem);
+  --header-h: clamp(4rem, 4.5vw, 4.75rem);
   --gutter: clamp(1.25rem, 5vw, 5.5rem);
   --section-y: clamp(4.5rem, 10vw, 9.5rem);
   --maxw: 1600px;
@@ -59,6 +59,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -131,7 +132,8 @@ h3 {
   font-weight: 400;
   color: var(--ink);
   line-height: 1.04;
-  letter-spacing: -0.012em;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
 }
 
 /* Oversized editorial hero wordmark / page titles */
@@ -195,7 +197,7 @@ p {
   gap: 0.7em;
   font-family: var(--font-body);
   font-size: 0.72rem;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--gold);

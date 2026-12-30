@@ -425,3 +425,64 @@ a.enq-direct__v:hover .enq-direct__arrow {
     width: 100%;
   }
 }
+
+
+/* =============================================================================
+   REMAPPED ENQUIRY PAGE — greeting - numbered questions - WhatsApp hand-off
+   ========================================================================== */
+.enq-page {
+  padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem));
+}
+.enq-hello {
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+.enq-hello__greet {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  line-height: 1.08;
+  color: var(--ink);
+  margin-bottom: 0.9rem;
+}
+.enq-hello__text {
+  color: var(--ink-500);
+  max-width: 40rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.enq-qs {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.4rem, 3vw, 2rem);
+}
+.enq-q {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.enq-q__label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.enq-q__n {
+  flex: none;
+  min-width: 1.4rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.enq-signoff {
+  margin-top: clamp(2rem, 5vw, 3.25rem);
+  color: var(--ink-500);
+  line-height: 1.7;
+}
+.enq-signoff strong {
+  color: var(--ink);
+  font-weight: 600;
+}

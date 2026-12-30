@@ -81,240 +81,75 @@
   </div>
 
   <main id="main">
-
-    <!-- 1. INTRO -->
-    <section class="section enq-intro">
-      <div class="wrap">
-        <div class="enq-intro__grid">
-          <div class="enq-intro__text">
-            <span class="eyebrow" data-reveal>Enquire</span>
-            <h1 class="display enq-intro__title" data-reveal style="--reveal-delay:80ms">Let&rsquo;s tell<br>your <em>story.</em></h1>
-            <p class="lead mt-m" data-reveal style="--reveal-delay:160ms">Tell us a little about your wedding and we&rsquo;ll get back to you &mdash; usually within a day. No forms lost to an inbox: this one opens a WhatsApp chat with your details ready to send.</p>
-            <ul class="enq-intro__meta" data-reveal style="--reveal-delay:220ms">
-              <li><span class="index-num">01</span> Kerala &middot; available across India</li>
-              <li><span class="index-num">02</span> Destination weddings welcome</li>
-              <li><span class="index-num">03</span> Usually reply within a day</li>
-            </ul>
-          </div>
-          <figure class="enq-intro__media ratio ratio-45" data-reveal-img>
-            <img src="images/hero-6.jpg" alt="Bride in powder-blue and groom in cream sherwani resting forehead to forehead with eyes closed, amid tropical greenery" width="1200" height="1500" />
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. ENQUIRY FORM -->
-    <section class="section section--cream enq-formwrap" id="enquiry">
+    <section class="section enq-page">
       <div class="wrap wrap--narrow">
-        <div class="section-head" data-reveal>
-          <span class="eyebrow">The details</span>
-          <h2 class="h2">A few questions<br>to begin.</h2>
-          <p class="measure">Share as much or as little as you like &mdash; only name, email and phone are required. Everything else simply helps us picture your day.</p>
+
+        <div class="enq-hello" data-reveal>
+          <h1 class="enq-hello__greet">Hi Sir/Ma'am, <span aria-hidden="true">👋</span></h1>
+          <p class="enq-hello__text">Thanks for contacting us. If you&rsquo;ve an enquiry about wedding photography / videography packages, please share a few details with us.</p>
         </div>
 
-        <form class="enq-form" id="enquiryForm" novalidate data-reveal>
-          <!-- Honeypot: hidden from humans, catches bots -->
+        <form class="enq-form2" id="enquiryForm" novalidate data-reveal style="--reveal-delay:100ms">
           <div class="enq-hp" aria-hidden="true">
             <label for="enq-company">Company</label>
             <input type="text" id="enq-company" name="company" tabindex="-1" autocomplete="off" />
           </div>
 
-          <fieldset class="enq-fieldset">
-            <legend class="enq-legend"><span class="index-num">01</span> The two of you</legend>
-            <div class="enq-grid">
-              <div class="enq-field">
-                <label class="enq-label" for="enq-name">Full name <span class="enq-req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                <input class="enq-input" type="text" id="enq-name" name="name" autocomplete="name" required aria-required="true" />
-                <span class="enq-error" id="enq-name-err" hidden></span>
-              </div>
-              <div class="enq-field">
-                <label class="enq-label" for="enq-partner">Partner&rsquo;s name</label>
-                <input class="enq-input" type="text" id="enq-partner" name="partner" autocomplete="off" />
-              </div>
-              <div class="enq-field">
-                <label class="enq-label" for="enq-email">Email <span class="enq-req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                <input class="enq-input" type="email" id="enq-email" name="email" autocomplete="email" inputmode="email" required aria-required="true" />
-                <span class="enq-error" id="enq-email-err" hidden></span>
-              </div>
-              <div class="enq-field">
-                <label class="enq-label" for="enq-phone">Phone <span class="enq-req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                <input class="enq-input" type="tel" id="enq-phone" name="phone" autocomplete="tel" inputmode="tel" required aria-required="true" />
-                <span class="enq-error" id="enq-phone-err" hidden></span>
-              </div>
-              <div class="enq-field enq-field--full">
-                <label class="enq-label" for="enq-whatsapp">WhatsApp number <span class="enq-hint">(if different from phone)</span></label>
-                <input class="enq-input" type="tel" id="enq-whatsapp" name="whatsapp" autocomplete="off" inputmode="tel" />
-              </div>
-            </div>
-          </fieldset>
-
-          <fieldset class="enq-fieldset">
-            <legend class="enq-legend"><span class="index-num">02</span> Your wedding</legend>
-            <div class="enq-grid">
-              <div class="enq-field">
-                <label class="enq-label" for="enq-date">Wedding date</label>
-                <input class="enq-input" type="date" id="enq-date" name="date" />
-                <label class="enq-check enq-check--inline" for="enq-flexible">
-                  <input type="checkbox" id="enq-flexible" name="flexible" value="yes" />
-                  <span class="enq-check__box" aria-hidden="true"></span>
-                  <span>My dates are flexible</span>
-                </label>
-              </div>
-              <div class="enq-field">
-                <label class="enq-label" for="enq-location">Wedding location / city</label>
-                <input class="enq-input" type="text" id="enq-location" name="location" autocomplete="off" />
-              </div>
-              <div class="enq-field">
-                <label class="enq-label" for="enq-venue">Venue <span class="enq-hint">(if booked)</span></label>
-                <input class="enq-input" type="text" id="enq-venue" name="venue" autocomplete="off" />
-              </div>
-              <div class="enq-field">
-                <label class="enq-label" for="enq-events">Number of events</label>
-                <div class="enq-selectwrap">
-                  <select class="enq-select" id="enq-events" name="events">
-                    <option value="" selected>Select&hellip;</option>
-                    <option value="1 event">1 event</option>
-                    <option value="2 events">2 events</option>
-                    <option value="3+ events">3+ events</option>
-                    <option value="Not sure yet">Not sure yet</option>
-                  </select>
-                  <svg class="enq-caret" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-                </div>
-              </div>
-              <div class="enq-field">
-                <label class="enq-label" for="enq-guests">Estimated guest count</label>
-                <div class="enq-selectwrap">
-                  <select class="enq-select" id="enq-guests" name="guests">
-                    <option value="" selected>Select&hellip;</option>
-                    <option value="Under 100">Under 100</option>
-                    <option value="100–300">100&ndash;300</option>
-                    <option value="300–600">300&ndash;600</option>
-                    <option value="600–1000">600&ndash;1000</option>
-                    <option value="1000+">1000+</option>
-                    <option value="Not sure yet">Not sure yet</option>
-                  </select>
-                  <svg class="enq-caret" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-                </div>
-              </div>
-            </div>
-          </fieldset>
-
-          <fieldset class="enq-fieldset">
-            <legend class="enq-legend"><span class="index-num">03</span> What you&rsquo;re looking for</legend>
-            <div class="enq-grid">
-              <div class="enq-field enq-field--full">
-                <span class="enq-label" id="enq-services-label">Required services</span>
-                <div class="enq-checkgroup" role="group" aria-labelledby="enq-services-label">
-                  <label class="enq-check" for="enq-svc-photo">
-                    <input type="checkbox" id="enq-svc-photo" name="services" value="Photography" />
-                    <span class="enq-check__box" aria-hidden="true"></span>
-                    <span>Photography</span>
-                  </label>
-                  <label class="enq-check" for="enq-svc-film">
-                    <input type="checkbox" id="enq-svc-film" name="services" value="Cinematography / Films" />
-                    <span class="enq-check__box" aria-hidden="true"></span>
-                    <span>Cinematography / Films</span>
-                  </label>
-                  <label class="enq-check" for="enq-svc-pre">
-                    <input type="checkbox" id="enq-svc-pre" name="services" value="Pre-Wedding" />
-                    <span class="enq-check__box" aria-hidden="true"></span>
-                    <span>Pre-Wedding</span>
-                  </label>
-                  <label class="enq-check" for="enq-svc-album">
-                    <input type="checkbox" id="enq-svc-album" name="services" value="Album" />
-                    <span class="enq-check__box" aria-hidden="true"></span>
-                    <span>Album</span>
-                  </label>
-                </div>
-              </div>
-              <div class="enq-field">
-                <label class="enq-label" for="enq-budget">Estimated budget <span class="enq-hint">(optional)</span></label>
-                <div class="enq-selectwrap">
-                  <select class="enq-select" id="enq-budget" name="budget">
-                    <option value="" selected>Prefer to discuss</option>
-                    <option value="Under ₹1 lakh">Under &#8377;1 lakh</option>
-                    <option value="₹1–2.5 lakh">&#8377;1&ndash;2.5 lakh</option>
-                    <option value="₹2.5–5 lakh">&#8377;2.5&ndash;5 lakh</option>
-                    <option value="₹5 lakh+">&#8377;5 lakh+</option>
-                  </select>
-                  <svg class="enq-caret" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-                </div>
-              </div>
-              <div class="enq-field">
-                <label class="enq-label" for="enq-source">How did you find us?</label>
-                <div class="enq-selectwrap">
-                  <select class="enq-select" id="enq-source" name="source">
-                    <option value="" selected>Select&hellip;</option>
-                    <option value="Instagram">Instagram</option>
-                    <option value="Google">Google</option>
-                    <option value="Referral">Referral</option>
-                    <option value="Other">Other</option>
-                  </select>
-                  <svg class="enq-caret" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-                </div>
-              </div>
-            </div>
-          </fieldset>
-
-          <fieldset class="enq-fieldset">
-            <legend class="enq-legend"><span class="index-num">04</span> A little more</legend>
-            <div class="enq-grid">
-              <div class="enq-field enq-field--full">
-                <label class="enq-label" for="enq-message">Tell us about your wedding</label>
-                <textarea class="enq-textarea" id="enq-message" name="message" rows="5" placeholder="Your families, the mood you&rsquo;re dreaming of, anything that matters to you&hellip;"></textarea>
-              </div>
-              <div class="enq-field enq-field--full">
-                <label class="enq-check enq-check--consent" for="enq-consent">
-                  <input type="checkbox" id="enq-consent" name="consent" value="yes" required aria-required="true" aria-describedby="enq-consent-err" />
-                  <span class="enq-check__box" aria-hidden="true"></span>
-                  <span>I agree to be contacted about my enquiry. See our <a href="privacy.html">Privacy Policy</a>. <span class="enq-req" aria-hidden="true">*</span></span>
-                </label>
-                <span class="enq-error" id="enq-consent-err" hidden></span>
-              </div>
-            </div>
-          </fieldset>
+          <ol class="enq-qs">
+            <li class="enq-q">
+              <label class="enq-q__label" for="q-name"><span class="enq-q__n">1</span> Name</label>
+              <input class="enq-input" type="text" id="q-name" name="name" autocomplete="name" required aria-required="true" />
+              <span class="enq-error" id="q-name-err" hidden></span>
+            </li>
+            <li class="enq-q">
+              <label class="enq-q__label" for="q-events"><span class="enq-q__n">2</span> List of all Events</label>
+              <input class="enq-input" type="text" id="q-events" name="events" placeholder="e.g. Nikah, Reception&hellip;" />
+            </li>
+            <li class="enq-q">
+              <label class="enq-q__label" for="q-venues"><span class="enq-q__n">3</span> All Venue / Location</label>
+              <input class="enq-input" type="text" id="q-venues" name="venues" />
+            </li>
+            <li class="enq-q">
+              <label class="enq-q__label" for="q-dates"><span class="enq-q__n">4</span> All Events Dates</label>
+              <input class="enq-input" type="text" id="q-dates" name="dates" />
+            </li>
+            <li class="enq-q">
+              <label class="enq-q__label" for="q-times"><span class="enq-q__n">5</span> All Functions Time</label>
+              <input class="enq-input" type="text" id="q-times" name="times" />
+            </li>
+            <li class="enq-q">
+              <label class="enq-q__label" for="q-guests"><span class="enq-q__n">6</span> Approx Guest count</label>
+              <input class="enq-input" type="text" id="q-guests" name="guests" inputmode="numeric" />
+            </li>
+            <li class="enq-q">
+              <label class="enq-q__label" for="q-side"><span class="enq-q__n">7</span> Both or single side</label>
+              <input class="enq-input" type="text" id="q-side" name="side" placeholder="Both / Single side" />
+            </li>
+            <li class="enq-q">
+              <label class="enq-q__label" for="q-photo"><span class="enq-q__n">8</span> Photography only</label>
+              <input class="enq-input" type="text" id="q-photo" name="photo_only" placeholder="Yes / No" />
+            </li>
+            <li class="enq-q">
+              <label class="enq-q__label" for="q-photovid"><span class="enq-q__n">9</span> Photo with Videography</label>
+              <input class="enq-input" type="text" id="q-photovid" name="photo_video" placeholder="Yes / No" />
+            </li>
+            <li class="enq-q">
+              <label class="enq-q__label" for="q-album"><span class="enq-q__n">10</span> Do you want an album?</label>
+              <input class="enq-input" type="text" id="q-album" name="album" placeholder="Yes / No" />
+            </li>
+          </ol>
 
           <div class="enq-submit">
             <button class="btn btn--primary enq-send" type="submit">Send enquiry via WhatsApp</button>
-            <p class="enq-note">This opens WhatsApp with your details ready to send &mdash; nothing is submitted until you press send there.</p>
+            <p class="enq-note">This opens WhatsApp with your details ready to send &mdash; nothing is sent until you press send there.</p>
           </div>
-
           <div class="enq-status" id="enqStatus" role="status" aria-live="polite" hidden></div>
+
+          <p class="enq-signoff">Warm regards,<br><strong>Habeeb</strong><br>Manager &mdash; Tales of Lens</p>
         </form>
+
       </div>
     </section>
-
-    <!-- 3. DIRECT CONTACT -->
-    <section class="section section--dark enq-direct">
-      <div class="wrap">
-        <div class="enq-direct__grid">
-          <div class="enq-direct__head">
-            <span class="eyebrow eyebrow--on-dark" data-reveal>Or reach us directly</span>
-            <h2 class="h2" data-reveal style="--reveal-delay:80ms">Prefer to just<br><em>say hello?</em></h2>
-            <p data-reveal style="--reveal-delay:140ms">However you reach out, you&rsquo;ll speak with Habeeb &mdash; not a booking desk. We usually reply within a day.</p>
-          </div>
-          <ul class="enq-direct__list" data-reveal style="--reveal-delay:120ms">
-            <li class="enq-direct__item">
-              <span class="enq-direct__k">WhatsApp</span>
-              <a class="enq-direct__v" data-wa href="#">+91 73567 78373 <span class="enq-direct__arrow" aria-hidden="true">&rarr;</span></a>
-            </li>
-            <li class="enq-direct__item">
-              <span class="enq-direct__k">Phone</span>
-              <a class="enq-direct__v" data-tel href="#">+91 73567 78373 <span class="enq-direct__arrow" aria-hidden="true">&rarr;</span></a>
-            </li>
-            <li class="enq-direct__item">
-              <span class="enq-direct__k">Instagram</span>
-              <a class="enq-direct__v" data-ig href="#">@talesoflens.in <span class="enq-direct__arrow" aria-hidden="true">&rarr;</span></a>
-            </li>
-            <li class="enq-direct__item">
-              <span class="enq-direct__k">Studio</span>
-              <span class="enq-direct__v enq-direct__v--static">Kerala, India &middot; available across India</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <footer class="site-footer">

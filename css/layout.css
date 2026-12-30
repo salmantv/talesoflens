@@ -406,7 +406,7 @@ body.menu-open {
 }
 @media (max-width: 460px) {
   .footer-top {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 }
 

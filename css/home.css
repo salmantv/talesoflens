@@ -254,6 +254,7 @@
 .intro-studio__stats .stat__label {
   white-space: nowrap;
   font-size: 0.66rem;
+  letter-spacing: 0.02em;
 }
 .intro-studio__stats .stat:nth-child(2) {
   text-align: center;
